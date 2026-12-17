@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+ <PropertyGroup>
+ <TargetFramework>net8.0</TargetFramework>
+ <ImplicitUsings>enable</ImplicitUsings>
+ <Nullable>enable</Nullable>
+
+ <!-- NuGet metadata -->
+ <PackageId>SlidingRank</PackageId>
+ <Version>1.1.8</Version>
+ <Authors>Arkhipov Vladimir</Authors>
+ <Description>SlidingRank core engine:SIMD math,dense embedding matrix,Random Hyperplane LSH index,fast ANN search helpers.</Description>
+ <PackageTags>simd;ann;lsh;embeddings;dotnet;performance</PackageTags>
+
+ <!-- IMPORTANT:custom commercial/embedded-only license -->
+ <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+
+ <!-- README shown on nuget.org -->
+ <PackageReadmeFile>README.md</PackageReadmeFile>
+
+
+
+ <!-- Optional -->
+ <GenerateDocumentationFile>true</GenerateDocumentationFile>
+ <NoWarn>$(NoWarn);1591</NoWarn>
+ <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+ </PropertyGroup>
+
+ <!-- Keep your custom include/exclude -->
+ <ItemGroup>
+ <Compile Remove="SlidingRank.Decision.cs" />
+ </ItemGroup>
+
+ <ItemGroup>
+ <None Include="SlidingRank.Decision.cs" />
+ </ItemGroup>
+
+ <!-- Pack README + LICENSE into the nupkg -->
+ <ItemGroup>
+ <None Include="README.md" Pack="true" PackagePath="\" />
+ <None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+ </ItemGroup>
+
+</Project>
